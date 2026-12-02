@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class Profile extends StatelessWidget {
-  Profile({super.key});
+  const Profile({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -83,7 +83,7 @@ class Profile extends StatelessWidget {
                   ),
 
                   Container(
-                    margin: EdgeInsets.only(top:20),
+                    margin: EdgeInsets.only(top: 20),
                     decoration: BoxDecoration(
                       color: const Color.fromARGB(255, 255, 241, 177),
                       borderRadius: BorderRadius.circular(10),

@@ -1,7 +1,6 @@
 import 'package:pas_mobile_fatah_11pplg3/Routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:pas_mobile_fatah_11pplg3/Routes.dart';
 
 void main() {
   runApp(const MyApp());

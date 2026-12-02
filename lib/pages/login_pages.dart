@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/state_manager.dart';
 import 'package:pas_mobile_fatah_11pplg3/controller/login_controller.dart';
 
 class LoginPages extends StatelessWidget {
@@ -16,11 +15,13 @@ class LoginPages extends StatelessWidget {
           children: [
             TextField(
               controller: controller.txtUsername,
-              decoration: InputDecoration(label: Text("Input Username")),
+              decoration: InputDecoration(
+                label: Text("Input Username")),
             ),
             TextField(
               controller: controller.txtPassword,
-              decoration: InputDecoration(label: Text("input password ")),
+              decoration: InputDecoration(
+                label: Text("input password ")),
             ),
             OutlinedButton(
               onPressed: () {

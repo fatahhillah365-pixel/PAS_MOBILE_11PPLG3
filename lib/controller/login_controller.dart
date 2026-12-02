@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pas_mobile_fatah_11pplg3/Routes.dart';
 import 'package:pas_mobile_fatah_11pplg3/models/loginmodel.dart';
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 
 class LoginController extends GetxController {
@@ -11,7 +9,7 @@ class LoginController extends GetxController {
   TextEditingController txtPassword = TextEditingController();
 
   var isloading = false.obs;
-  var loginmodel = Rxn<LoginModel>;
+  var loginModel = Rxn<LoginModel>();
 
   void login() async {
     if (txtUsername.text.toString().isEmpty ||
@@ -29,23 +27,17 @@ class LoginController extends GetxController {
           },
         );
         isloading.value = false;
-        if (OnTap == true) {
-          Get.offNamed(Routes.Menudrawer);
-          Get.snackbar("berhasil", "berhasil masuk");
+        if (response.statusCode == 200) {
+          loginModel.value = loginModelFromJson(response.body);
+          if (loginModel.value?.status == true) {
+            Get.snackbar("berhasil", loginModel.value!.message.toString());
+            Get.offNamed(Routes.Menudrawer);
+          } else {
+            Get.snackbar("gagal", loginModel.value!.message.toString());
+          }
         } else {
-          Get.snackbar("gagal", "gagal masuk");
+          Get.snackbar("gagal", "cek internet connection");
         }
-        // if (response.statusCode == 200) {
-        //   // LoginModel.value = loginModelFromJson(response.body);
-        //   // if (LoginModel.value.status == true) {
-        //   //   Get.snackbar("berhasil", LoginModel.value!.message.toString());
-        //   //   Get.offNamed(Routes.Menudrawer);
-        //   // } else {
-        //   //   Get.snackbar("gagal", LoginModel.value!.message.toString());
-        //   // }
-        // } else {
-        //   Get.snackbar("gagal", "cek internet connection");
-        // }
       } catch (e) {
         Get.snackbar("gagal", e.toString());
       }
